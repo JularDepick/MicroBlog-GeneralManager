@@ -1,0 +1,150 @@
+<!--
+  文件名：index.html
+  描述：管理端前端入口页面
+  作者：JularDepick
+  日期：2026-06-17
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MicroBlog 管理端</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toast 提示容器 -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <header class="admin-header">
+    <h1 class="admin-title">
+      <a href="../" data-site-name>MicroBlog</a> <span class="admin-subtitle">管理端</span>
+    </h1>
+    <div class="admin-user" id="adminUser" style="display: none;">
+      <span class="username" id="usernameDisplay"></span>
+      <button class="btn btn-logout" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- 登录面板 -->
+    <section class="auth-panel" id="authPanel">
+      <h2 class="auth-title">管理员登录</h2>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">用户名</label>
+          <input type="text" id="loginUsername" name="username" maxlength="32" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">密码</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">登录</button>
+        <p class="auth-message" id="loginMessage"></p>
+      </form>
+    </section>
+
+    <!-- 博客列表面板 -->
+    <section class="admin-panel" id="blogListPanel" style="display: none;">
+      <div class="panel-toolbar">
+        <h2>博客管理</h2>
+        <div class="toolbar-actions">
+          <select id="sortSelect" class="sort-select">
+            <option value="created_at_desc">创建时间↓</option>
+            <option value="created_at_asc">创建时间↑</option>
+            <option value="updated_at_desc">更新时间↓</option>
+            <option value="updated_at_asc">更新时间↑</option>
+            <option value="title_desc">标题↓</option>
+            <option value="title_asc">标题↑</option>
+            <option value="topic_desc">话题↓</option>
+            <option value="topic_asc">话题↑</option>
+            <option value="class_name_desc">模板↓</option>
+            <option value="class_name_asc">模板↑</option>
+            <option value="mode_desc">模式↓</option>
+            <option value="mode_asc">模式↑</option>
+          </select>
+          <button class="btn btn-secondary" id="syncListBtn">同步列表</button>
+          <button class="btn btn-primary" id="createBlogBtn">新建博客</button>
+        </div>
+      </div>
+
+      <div class="blog-table-container">
+        <table class="blog-table" id="blogTable">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>标题</th>
+              <th>话题</th>
+              <th>模板</th>
+              <th>模式</th>
+              <th>创建时间</th>
+              <th>更新时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="blogTableBody">
+            <!-- 博客列表由 JS 动态渲染 -->
+          </tbody>
+        </table>
+        <p class="empty-tip" id="emptyTip" style="display: none;">暂无博客，点击"新建博客"开始创建。</p>
+      </div>
+    </section>
+
+    <!-- 博客编辑面板（全屏子页面） -->
+    <section class="editor-panel" id="blogEditorPanel" style="display: none;">
+      <div class="editor-header">
+        <button class="btn btn-back" id="editorBackBtn">返回列表</button>
+        <h2 class="editor-title" id="editorTitle">新建博客</h2>
+        <button class="btn btn-primary" id="editorSubmitBtn">创建</button>
+      </div>
+
+      <form class="editor-form" id="blogForm">
+        <input type="hidden" id="blogId" name="blog_id" />
+
+        <div class="form-group">
+          <label for="blogTitle">博客标题</label>
+          <input type="text" id="blogTitle" name="title" maxlength="255" required />
+        </div>
+
+        <div class="form-group">
+          <label>博客话题</label>
+          <div class="topic-input-container" id="topicContainer">
+            <div class="topic-tags" id="topicTags"></div>
+            <input type="text" class="topic-input" id="topicInput" placeholder="输入话题后按逗号或回车添加" />
+          </div>
+          <input type="hidden" id="blogTopic" name="topic" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="blogClass">模板分类</label>
+            <select id="blogClass" name="class_name" required>
+              <!-- 模板选项由 JS 动态加载 -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="blogMode">生成模式</label>
+            <select id="blogMode" name="mode" required>
+              <option value="spa">独立 SPA 模式</option>
+              <option value="dependent">依赖模板模式</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group form-group-content">
+          <label for="blogContent">博客内容</label>
+          <textarea id="blogContent" name="content" placeholder="支持 Markdown 和 HTML"></textarea>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <p>&copy; 2026 <a href="https://github.com/JularDepick" target="_blank" rel="noopener noreferrer">JularDepick</a>. <a href="https://github.com/JularDepick/MicroBlog-GeneralManager" target="_blank" rel="noopener noreferrer">MicroBlog-GeneralManager</a> v1.0</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

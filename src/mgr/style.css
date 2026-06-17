@@ -1,0 +1,578 @@
+/*
+  文件名：style.css
+  描述：管理端前端样式
+  作者：JularDepick
+  日期：2026-06-17
+*/
+
+/* CSS 变量 */
+:root {
+  --color-primary: #0066aa;
+  --color-primary-light: #0088dd;
+  --color-danger: #dc3545;
+  --color-danger-light: #c82333;
+  --color-success: #28a745;
+  --color-text: #333333;
+  --color-text-light: #666666;
+  --color-bg: #f8f9fa;
+  --color-card-bg: #ffffff;
+  --color-border: #e0e0e0;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --max-width: 1200px;
+  --spacing-unit: 1rem;
+}
+
+/* 隐藏滚动条 */
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/WebKit */
+}
+
+/* 重置 */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+/* Toast 提示 */
+.toast-container {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.toast {
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: white;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.3s, transform 0.3s;
+  max-width: 400px;
+  word-break: break-word;
+}
+
+.toast-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success {
+  background-color: var(--color-success);
+}
+
+.toast-error {
+  background-color: var(--color-danger);
+}
+
+.toast-info {
+  background-color: var(--color-primary);
+}
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: white;
+  border-color: var(--color-danger);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-light);
+  border-color: var(--color-danger-light);
+}
+
+.btn-cancel {
+  background-color: var(--color-card-bg);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-cancel:hover {
+  background-color: var(--color-bg);
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border-color: #6c757d;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+  border-color: #545b62;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-back {
+  background-color: var(--color-card-bg);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-back:hover {
+  background-color: var(--color-bg);
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.btn-edit {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-generate {
+  background-color: var(--color-success);
+  color: white;
+}
+
+.btn-delete {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.btn-copy {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-confirm {
+  background-color: var(--color-danger) !important;
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* 头部 */
+.admin-header {
+  background-color: var(--color-card-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.admin-title a {
+  color: var(--color-primary);
+}
+
+.admin-subtitle {
+  font-weight: 400;
+  color: var(--color-text-light);
+  margin-left: 0.5rem;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+}
+
+.username {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+.btn-logout {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-light);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn-logout:hover {
+  background-color: var(--color-bg);
+}
+
+/* 主内容 */
+.admin-container {
+  flex: 1;
+  width: 100%;
+  padding: calc(var(--spacing-unit) * 2);
+}
+
+/* 认证面板 */
+.auth-panel {
+  max-width: 400px;
+  margin: calc(var(--spacing-unit) * 4) auto;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: calc(var(--spacing-unit) * 2);
+}
+
+.auth-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+}
+
+/* 表单 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 102, 170, 0.15);
+}
+
+.form-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 0.25rem;
+}
+
+/* 话题输入组件 */
+.topic-input-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  cursor: text;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.topic-input-container:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 102, 170, 0.15);
+}
+
+.topic-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.topic-tag-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.topic-tag-remove {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.topic-tag-remove:hover {
+  opacity: 1;
+}
+
+.topic-input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  padding: 0.15rem 0;
+  background: transparent;
+}
+
+.auth-message {
+  font-size: 0.85rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  display: none;
+}
+
+.auth-message.error {
+  background-color: #fee;
+  color: var(--color-danger);
+}
+
+.auth-message.success {
+  background-color: #efe;
+  color: var(--color-success);
+}
+
+/* 管理面板 */
+.panel-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(var(--spacing-unit) * 1.5);
+}
+
+.panel-toolbar h2 {
+  font-size: 1.25rem;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sort-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background-color: var(--color-card-bg);
+  text-align: center;
+  text-align-last: center;
+  min-width: 120px;
+}
+
+.sort-select option {
+  text-align: center;
+}
+
+/* 博客表格 */
+.blog-table-container {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 25px;
+}
+
+.blog-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.blog-table th,
+.blog-table td {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.blog-table th {
+  background-color: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.blog-table td {
+  font-size: 0.9rem;
+}
+
+.blog-table .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.topic-cell {
+  max-width: 150px;
+}
+
+.blog-title-link {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.blog-title-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.blog-id-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.blog-id-link:hover {
+  text-decoration: underline;
+}
+
+.topic-tag {
+  display: inline-block;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.8rem;
+  margin: 0.1rem;
+}
+
+.empty-tip {
+  padding: calc(var(--spacing-unit) * 3);
+  text-align: center;
+  color: var(--color-text-light);
+}
+
+.error {
+  color: var(--color-danger);
+  text-align: center;
+}
+
+/* 编辑器面板（全屏子页面） */
+.editor-panel {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  min-height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+  padding: var(--spacing-unit) calc(var(--spacing-unit) * 1.5);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  border-radius: 8px 8px 0 0;
+}
+
+.editor-title {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.editor-form {
+  flex: 1;
+  padding: calc(var(--spacing-unit) * 1.5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-unit);
+}
+
+.form-group-content {
+  flex: 1;
+}
+
+.form-group-content textarea {
+  min-height: 400px;
+  resize: vertical;
+}
+
+/* 底部 */
+.admin-footer {
+  background-color: var(--color-card-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-unit) calc(var(--spacing-unit) * 2);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}

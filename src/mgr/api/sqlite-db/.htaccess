@@ -1,0 +1,5 @@
+# 禁止直接访问数据库文件
+<FilesMatch "\.(db|db-journal|db-wal)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>

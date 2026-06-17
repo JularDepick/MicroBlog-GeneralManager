@@ -1,0 +1,14 @@
+.vscode/
+.idea/
+
+temp/
+
+.startClaude.bat
+.startMiMo.bat
+
+*.txt
+
+# SQLite
+*.db
+*.db-journal
+*.db-wal

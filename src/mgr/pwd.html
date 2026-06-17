@@ -1,0 +1,289 @@
+<!--
+  文件名：pwd.html
+  描述：管理员账户密码哈希工具
+  作者：JularDepick
+  日期：2026-06-17
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>密码哈希工具 - MicroBlog-GeneralManager</title>
+  <style>
+    :root {
+      --color-primary: #0066aa;
+      --color-primary-light: #0088dd;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-bg: #f8f9fa;
+      --color-card-bg: #ffffff;
+      --color-border: #e0e0e0;
+      --color-success: #28a745;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px rgba(0, 102, 170, 0.15);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-light);
+    }
+
+    .btn-copy {
+      background-color: var(--color-success);
+      color: white;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .output-group {
+      position: relative;
+    }
+
+    .output-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea.output {
+      background-color: var(--color-bg);
+      font-family: monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .result-code {
+      background-color: #282c34;
+      color: #abb2bf;
+      padding: 1rem;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      word-break: break-all;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      margin-top: 2rem;
+    }
+
+    .footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>密码哈希工具</h1>
+    <p class="subtitle">用于生成管理员账户的密码密文</p>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="salt">哈希盐值</label>
+        <input type="text" id="salt" placeholder="填入系统配置的盐值" />
+        <p class="hint">与系统配置中的盐值保持一致</p>
+      </div>
+
+      <div class="form-group">
+        <label for="username">用户名</label>
+        <input type="text" id="username" maxlength="32" placeholder="如：root、admin、guest" />
+        <p class="hint">输入系统中定义的账户名</p>
+      </div>
+
+      <div class="form-group">
+        <label for="password">密码明文</label>
+        <input type="password" id="password" placeholder="输入密码" />
+      </div>
+
+      <button class="btn btn-primary" id="generateBtn">生成哈希</button>
+    </div>
+
+    <div class="card" id="resultCard" style="display: none;">
+      <div class="form-group">
+        <label>哈希输入字符串</label>
+        <textarea class="output" id="hashInput" readonly></textarea>
+        <p class="hint">格式：盐值 + '|' + 用户名 + '|' + 密码</p>
+      </div>
+
+      <div class="form-group output-group">
+        <div class="output-label">
+          <label>SHA-512 哈希值</label>
+          <button class="btn btn-copy" id="copyBtn">复制</button>
+        </div>
+        <textarea class="output" id="hashOutput" readonly></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>密文（用于系统配置）</label>
+        <div class="result-code" id="resultCode"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 <a href="https://github.com/JularDepick" target="_blank" rel="noopener noreferrer">JularDepick</a>. <a href="https://github.com/JularDepick/MicroBlog-GeneralManager" target="_blank" rel="noopener noreferrer">MicroBlog-GeneralManager</a></p>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 计算 SHA-512 哈希
+     * @param {string} message - 要哈希的字符串
+     * @returns {Promise<string>} 十六进制哈希值
+     */
+    async function sha512(message) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-512', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    /**
+     * HTML 转义
+     * @param {string} str - 需要转义的字符串
+     * @returns {string} 转义后的字符串
+     */
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* 生成按钮 */
+    document.getElementById('generateBtn').addEventListener('click', async () => {
+      const salt = document.getElementById('salt').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!salt || !username || !password) {
+        alert('请填写盐值、用户名和密码');
+        return;
+      }
+
+      /* 构建哈希输入：salt + '|' + username + '|' + password */
+      const hashInput = `${salt}|${username}|${password}`;
+      const hashOutput = await sha512(hashInput);
+
+      /* 显示结果 */
+      document.getElementById('hashInput').value = hashInput;
+      document.getElementById('hashOutput').value = hashOutput;
+      document.getElementById('resultCard').style.display = 'block';
+
+      /* 生成配置代码 */
+      document.getElementById('resultCode').textContent =
+        `'${username}' => '${hashOutput}'`;
+    });
+
+    /* 复制按钮 */
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const output = document.getElementById('hashOutput');
+      output.select();
+      document.execCommand('copy');
+
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '已复制';
+      setTimeout(() => {
+        btn.textContent = '复制';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>

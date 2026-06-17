@@ -1,0 +1,35 @@
+<!--
+  文件名：index.html
+  描述：博客空间主页（纯前端 SPA）
+  作者：JularDepick
+  日期：2026-06-17
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MicroBlog-GeneralManager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-title" data-site-name>MicroBlog</h1>
+    <nav class="site-nav">
+      <a href="mgr/" class="nav-link">管理端</a>
+    </nav>
+  </header>
+
+  <main class="blog-container">
+    <section class="blog-list" id="blogList">
+      <!-- 博客列表由 JS 动态渲染 -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 <a href="https://github.com/JularDepick" target="_blank" rel="noopener noreferrer">JularDepick</a>. Powered by <a href="https://github.com/JularDepick/MicroBlog-GeneralManager" target="_blank" rel="noopener noreferrer">MicroBlog-GeneralManager</a>.</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
